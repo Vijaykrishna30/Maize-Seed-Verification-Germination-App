@@ -67,8 +67,8 @@ def load_autoencoder():
 
 autoencoder = load_autoencoder()
 
-# Threshold from training (or load from file if you prefer)
-THRESHOLD = 0.0011264893
+# Default threshold for autoencoder verification
+DEFAULT_THRESHOLD = 0.0300
 
 
 # =====================================================
@@ -173,6 +173,16 @@ uploaded_image = st.sidebar.file_uploader(
 temperature = st.sidebar.number_input("Temperature (°C)", 10.0, 50.0, 25.0, step=0.5)
 moisture = st.sidebar.number_input("Moisture / RH (%)", 20.0, 100.0, 65.0, step=1.0)
 
+verification_threshold = st.sidebar.slider(
+    "Verification Threshold (MSE)",
+    min_value=0.0010,
+    max_value=0.1000,
+    value=DEFAULT_THRESHOLD,
+    step=0.0010,
+    format="%.4f",
+    help="Adjust sensitivity for maize seed verification."
+)
+
 st.sidebar.markdown("---")
 st.sidebar.markdown(
     "💡 Use a clear, close‑up image of a **single maize seed** with good lighting."
@@ -235,14 +245,14 @@ if run_button:
     mse = float(np.mean((img_ae - reconstructed) ** 2))
 
     col_a1_1, col_a1_2 = st.columns(2)
-    #col_a1_1.markdown(f"**Reconstruction error:** `{mse:.6f}`")
+    col_a1_1.markdown(f"**Reconstruction Error (MSE):** `{mse:.6f}`")
+    col_a1_2.markdown(f"**Verification Threshold:** `{verification_threshold:.4f}`")
 
-    if mse > THRESHOLD:
-        st.error(
-            "❌ The uploaded image is **not recognized as a maize seed**.\n\n"
-            "Please upload a clear maize seed image."
+    if mse > verification_threshold:
+        st.info(
+            f"ℹ️ **Verification Note:** Image reconstruction error (`{mse:.6f}`) is above standard threshold (`{verification_threshold:.4f}`). "
+            "Proceeding with Quality Classification & Germination Analysis..."
         )
-        st.stop()
     else:
         st.success("✅ **Maize seed verified**. Passing to Next Stage...")
 
