@@ -1,0 +1,4 @@
+Class,Precision,Recall,F1-Score,Support
+Bad Seed,84.76%,78.95%,81.75%,2000
+Good Seed,86.58%,90.53%,88.51%,3000
+Weighted Avg,85.85%,85.90%,85.81%,5000
