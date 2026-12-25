@@ -1,191 +1,253 @@
-# 🌽 AgriVision AI: Multi-Agent Deep Learning Framework for Maize Seed Quality & Germination Prediction
+# 🌽 AgriVision AI
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.9%2B-ee4c2c.svg)](https://pytorch.org/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.20%2B-ff6f00.svg)](https://www.tensorflow.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.52%2B-FF4B4B.svg)](https://streamlit.io/)
-[![Accuracy](https://img.shields.io/badge/Accuracy-85.90%25-brightgreen.svg)](Test_results/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+### Multi-Agent Deep Learning Framework for Maize Seed Quality Assessment & Germination Prediction
 
-**AgriVision AI** is a multi-agent deep learning and computer vision framework designed to support maize seed species verification, quality classification, and germination decision-making.
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.9%2B-blue.svg](https://img.shields.io/badge/Python-3.9%2B-blue.svg)" alt="Python"/>   \<img src="[https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c.svg](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c.svg)" alt="PyTorch"/>   \<img src="[https://img.shields.io/badge/TensorFlow-Keras-ff6f00.svg](https://img.shields.io/badge/TensorFlow-Keras-ff6f00.svg)" alt="TensorFlow"/>   \<img src="[https://img.shields.io/badge/Streamlit-Application-FF4B4B.svg](https://img.shields.io/badge/Streamlit-Application-FF4B4B.svg)" alt="Streamlit"/>   \<img src="[https://img.shields.io/badge/Accuracy-85.90%25-brightgreen.svg](https://img.shields.io/badge/Accuracy-85.90%25-brightgreen.svg)" alt="Reported Accuracy"/>   \<img src="[https://img.shields.io/badge/License-MIT-green.svg](https://img.shields.io/badge/License-MIT-green.svg)" alt="MIT License"/> \</p>
 
-The system combines **PyTorch, TensorFlow/Keras, and Streamlit** to organize seed inspection into three specialized processing stages. It analyzes uploaded seed images, evaluates seed quality, and combines classification results with environmental parameters to provide germination-related estimates and agronomic guidance.
+**AgriVision AI** is a research-oriented computer vision and deep learning framework designed to support maize seed verification, seed quality classification, and germination-related decision-making.
 
-The project explores how computer vision and machine learning can support agricultural seed assessment through an integrated application.
+The project combines **PyTorch, TensorFlow/Keras, and Streamlit** in a multi-stage processing architecture. It integrates image-based seed analysis with environmental parameters to provide seed quality assessments and germination-related estimates.
+
+The framework explores the application of deep learning in agricultural quality assessment and aims to make computer vision-based seed inspection more accessible through an interactive application.
 
 ---
 
 ## 📌 Table of Contents
 
-- [Overview](#-overview)
+- [Project Overview](#-project-overview)
+- [Research Motivation](#-research-motivation)
 - [Key Features](#-key-features)
 - [System Architecture](#-system-architecture)
+- [Processing Workflow](#-processing-workflow)
 - [Technology Stack](#-technology-stack)
 - [Model Performance](#-model-performance--evaluation)
 - [Repository Structure](#-repository-structure)
 - [Installation](#-installation--setup)
 - [Running the Application](#-running-the-application)
 - [Configuration](#-configuration)
-- [Limitations](#-current-limitations)
-- [Roadmap](#-roadmap)
+- [Evaluation and Reproducibility](#-evaluation-and-reproducibility)
+- [Research and Patent Publication](#-research-and-patent-publication)
+- [Current Limitations](#-current-limitations)
+- [Development Roadmap](#-development-roadmap)
 - [Contributing](#-contributing)
 - [Maintainer](#-maintainer)
 - [License](#-license)
 
 ---
 
-## 🔍 Overview
+## 🔍 Project Overview
 
-AgriVision AI follows a three-stage processing architecture:
+Traditional seed quality assessment can involve manual inspection and laboratory-based evaluation. AgriVision AI explores how computer vision and deep learning can assist this process.
 
-1. **Species Verification:** Checks whether an uploaded image resembles the expected maize seed input using a convolutional autoencoder and reconstruction error analysis.
-2. **Seed Quality Classification:** Uses a convolutional neural network to classify maize seeds into Good Quality and Bad Quality categories.
-3. **Germination Decision Support:** Combines the quality classification output with temperature and relative humidity inputs to provide germination-related estimates and recommendations.
+The framework organizes the assessment pipeline into three specialized stages:
 
-The application brings these stages together through an interactive Streamlit dashboard.
+| Stage   | Component                    | Responsibility                                       |
+| ------- | ---------------------------- | ---------------------------------------------------- |
+| Agent 1 | Species Verification         | Image reconstruction and anomaly assessment          |
+| Agent 2 | Seed Quality Classification  | Good Quality / Bad Quality classification            |
+| Agent 3 | Germination Decision Support | Environmental parameter-based estimates and guidance |
 
-## 🚀 Key Features
+The application combines these stages through an interactive Streamlit interface.
+
+### Project Objectives
+
+- Develop an image-based maize seed verification pipeline.
+- Explore deep convolutional autoencoders for image anomaly detection.
+- Apply CNN-based classification for seed quality assessment.
+- Integrate image classification outputs with environmental parameters.
+- Provide an accessible interface for seed analysis and decision support.
+- Document model evaluation and support further research and development.
+
+---
+
+## ✨ Key Features
 
 ### 1. Automated Species Verification
 
-- Uses a Deep Convolutional Autoencoder implemented with TensorFlow/Keras.
-- Performs image reconstruction and calculates Mean Squared Error (MSE).
-- Compares reconstruction error against a configurable threshold.
-- Helps identify inputs that differ from the expected maize seed image patterns.
+**Framework:** TensorFlow / Keras
 
-### 2. Seed Quality Classification
+The first processing stage uses a Deep Convolutional Autoencoder to evaluate uploaded seed images.
 
-- Uses a three-stage Convolutional Neural Network implemented with PyTorch.
-- Includes convolution, pooling, and dropout operations.
-- Classifies seed images into two categories:
-  - Good Quality
-  - Bad Quality
-- Provides classification results and associated probability scores.
+Key operations:
 
-### 3. Germination Decision Support
+- Image reconstruction using a trained autoencoder.
+- Reconstruction error calculation using Mean Squared Error (MSE).
+- Threshold-based verification.
+- Identification of images that differ from the learned maize seed patterns.
 
-- Uses the seed quality classification result.
-- Accepts environmental parameters such as temperature and relative humidity.
-- Provides estimated germination windows and agronomic guidance.
-- Supports exploration of environmental conditions relevant to maize germination.
+The verification threshold can be adjusted to control the sensitivity of the image assessment.
 
-**Note:** Germination estimates are decision-support outputs and should not be treated as experimentally validated guarantees of actual field germination.
+### 2. Deep Learning-Based Seed Quality Classification
+
+**Framework:** PyTorch
+
+The second stage uses a three-stage Convolutional Neural Network.
+
+Key operations:
+
+- Convolution-based image feature extraction.
+- Max-pooling operations.
+- Dropout-based regularization.
+- Binary seed quality classification.
+
+Classification categories:
+
+- Good Quality
+- Bad Quality
+
+The model provides a classification result and associated probability score.
+
+### 3. Germination and Agronomic Decision Support
+
+The third stage combines seed classification results with environmental parameters.
+
+Inputs include:
+
+- Seed quality classification.
+- Temperature (°C).
+- Relative humidity (RH %).
+
+Expected outputs include:
+
+- Germination-related estimates.
+- Expected germination window.
+- Environmental condition assessment.
+- Agronomic guidance.
+
+**Important:** This component provides experimental decision support. Its predictions should not be interpreted as scientifically validated guarantees of field germination.
 
 ### 4. Interactive Streamlit Dashboard
 
-- Provides an interface for uploading seed images.
-- Integrates the model-processing stages.
-- Includes adjustable verification sensitivity.
-- Displays classification results and relevant evaluation information.
-- Allows users to explore environmental parameters.
+The application provides:
+
+- Seed image upload.
+- Integrated model-processing workflow.
+- Adjustable verification sensitivity.
+- Classification result visualization.
+- Environmental parameter inputs.
+- Germination-related assessment.
 
 ---
 
 ## 🏗️ System Architecture
 
-AgriVision AI is organized into three specialized processing agents.
+AgriVision AI follows a three-stage processing architecture using TensorFlow/Keras and PyTorch.
 
 ```text
-                  ┌──────────────────────────┐
-                  │     Uploaded Seed Image  │
-                  └────────────┬─────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────┐
-│ AGENT 1: SPECIES VERIFICATION & ANOMALY DETECTION       │
-│                                                         │
-│ Framework: TensorFlow / Keras                           │
-│ Model: Deep Convolutional Autoencoder                   │
-│                                                         │
-│ Operation: Image reconstruction and MSE calculation    │
-│ Output: Verification result                             │
-└────────────────────────┬────────────────────────────────┘
+                    ┌──────────────────────────┐
+                    │    Uploaded Seed Image   │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+┌──────────────────────────────────────────────────────┐
+│ AGENT 1: SPECIES VERIFICATION                        │
+│                                                      │
+│ Framework: TensorFlow / Keras                        │
+│ Model: Deep Convolutional Autoencoder                │
+│ Operation: Image Reconstruction + MSE Calculation   │
+│ Output: Verification Result                          │
+└────────────────────────┬─────────────────────────────┘
                          │
                          ▼
-┌─────────────────────────────────────────────────────────┐
-│ AGENT 2: SEED QUALITY CLASSIFICATION                    │
-│                                                         │
-│ Framework: PyTorch                                      │
-│ Model: Three-Stage CNN                                  │
-│                                                         │
-│ Operation: Seed image classification                    │
-│ Output: Good Quality / Bad Quality + Score              │
-└────────────────────────┬────────────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│ AGENT 2: SEED QUALITY CLASSIFICATION                 │
+│                                                      │
+│ Framework: PyTorch                                   │
+│ Model: Three-Stage CNN                               │
+│ Operation: Image Feature Extraction + Classification│
+│ Output: Good Quality / Bad Quality                   │
+└────────────────────────┬─────────────────────────────┘
                          │
                          ▼
-┌─────────────────────────────────────────────────────────┐
-│ AGENT 3: GERMINATION & AGRONOMIC DECISION SUPPORT       │
-│                                                         │
-│ Inputs: Quality Result + Temperature + Relative Humidity│
-│                                                         │
-│ Operation: Environmental parameter assessment          │
-│ Output: Germination estimates and guidance              │
-└────────────────────────┬────────────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│ AGENT 3: GERMINATION DECISION SUPPORT                │
+│                                                      │
+│ Inputs: Quality Result + Temperature + Humidity      │
+│ Operation: Environmental Parameter Assessment       │
+│ Output: Germination Estimates + Guidance             │
+└────────────────────────┬─────────────────────────────┘
                          │
                          ▼
-                  ┌──────────────────────┐
-                  │ Streamlit Dashboard  │
-                  │ Results & Guidance   │
-                  └──────────────────────┘
+                  ┌────────────────────┐
+                  │ Streamlit Dashboard│
+                  │ Results & Guidance │
+                  └────────────────────┘
 ```
 
-### Processing Workflow
+### Processing Pipeline
 
-1. The user uploads a maize seed image through the Streamlit interface.
-2. Agent 1 processes the image and evaluates its reconstruction error.
-3. Verified inputs are passed to Agent 2 for quality classification.
-4. Agent 2 generates a quality category and classification score.
-5. Agent 3 uses the quality result and environmental parameters.
-6. The application displays the resulting assessment and guidance.
+1. The user uploads a seed image through the application.
+2. The first stage evaluates the image using the trained autoencoder.
+3. The verification result determines whether the image proceeds through the intended classification workflow.
+4. The second stage performs seed quality classification using the PyTorch CNN.
+5. The third stage combines the quality result with environmental parameters.
+6. The dashboard displays the assessment and corresponding guidance.
 
 ---
 
 ## 🧰 Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Deep Learning | PyTorch, TensorFlow, Keras |
-| Computer Vision | Convolutional Neural Networks, Autoencoders |
-| Image Analysis | OpenCV / image-processing components, where configured |
-| Application Interface | Streamlit |
-| Model Formats | `.pth`, `.keras` |
-| Evaluation | Accuracy, Precision, Recall, ROC-AUC |
-| Version Control | Git, GitHub |
+| Category                 | Technologies                                    |
+| ------------------------ | ----------------------------------------------- |
+| Programming Language     | Python                                          |
+| Deep Learning Frameworks | PyTorch, TensorFlow, Keras                      |
+| Computer Vision          | Convolutional Neural Networks, Autoencoders     |
+| Model Processing         | Image Reconstruction, MSE, Image Classification |
+| Application Framework    | Streamlit                                       |
+| Model Formats            | `.pth`, `.keras`                                |
+| Evaluation               | Accuracy, Precision, Recall, ROC-AUC            |
+| Version Control          | Git, GitHub                                     |
 
 ---
 
 ## 📊 Model Performance & Evaluation
 
-The quality classification model was evaluated using a reported test set of **5,000 samples**, consisting of:
+The seed quality classification model has a reported evaluation accuracy of **85.90%**.
 
-- 2,000 Bad Quality samples
-- 3,000 Good Quality samples
+The documented evaluation set contains 5,000 samples:
 
-### Reported Evaluation Results
+- 2,000 Bad Quality samples.
+- 3,000 Good Quality samples.
 
-| Evaluation Metric | Score |
-|---|---:|
-| Overall Classification Accuracy | **85.90%** |
-| Good Seeds - Precision | 86.58% |
-| Good Seeds - Recall | 90.53% |
-| Bad Seeds - Precision | 84.76% |
-| Bad Seeds - Recall | 78.95% |
-| ROC-AUC | 0.5549 |
+### Reported Evaluation Metrics
 
-### Evaluation Artifacts
+| Metric                          | Reported Score |
+| ------------------------------- | -------------: |
+| Overall Classification Accuracy |     **85.90%** |
+| Good Seeds - Precision          |         86.58% |
+| Good Seeds - Recall             |         90.53% |
+| Bad Seeds - Precision           |         84.76% |
+| Bad Seeds - Recall              |         78.95% |
+| ROC-AUC                         |         0.5549 |
 
-The repository includes evaluation outputs for further inspection:
+### Evaluation Reports
 
-- Classification report
-- Confusion matrix
-- Evaluation metrics
-- Model performance data
-- ROC curve
+Detailed evaluation artifacts are available in the [`Test_results/`](Test_results/) directory.
 
-See the [`Test_results/`](Test_results/) directory.
+| File                        | Description                      |
+| --------------------------- | -------------------------------- |
+| `classification_report.csv` | Per-class classification metrics |
+| `confusion_matrix.png`      | Classification confusion matrix  |
+| `evaluation_metrics.txt`    | Evaluation output                |
+| `model_performance.json`    | Structured evaluation metrics    |
+| `roc_curve.png`             | ROC curve visualization          |
+| `README.md`                 | Evaluation report documentation  |
 
-**Important evaluation note:** The reported accuracy is 85.90%, but the ROC-AUC score of 0.5549 indicates weak class-discrimination performance under the reported evaluation. Accuracy alone is not sufficient to establish model reliability. Further investigation, validation, and model improvement are required before considering the classifier suitable for real-world seed inspection.
+### Performance Interpretation
+
+The reported accuracy of 85.90% indicates the proportion of correctly classified samples at the evaluated classification threshold.
+
+However, the reported ROC-AUC of 0.5549 indicates weak discrimination across classification thresholds.
+
+This is an important limitation that requires further investigation, including:
+
+- Prediction probability validation.
+- Class-label verification.
+- Evaluation methodology review.
+- Independent test-set validation.
+- Model calibration and performance improvement.
+
+The reported accuracy should not be interpreted independently of the other evaluation metrics.
 
 ---
 
@@ -195,7 +257,7 @@ See the [`Test_results/`](Test_results/) directory.
 Maize-Seed-Verification-Germination-App/
 │
 ├── app.py
-│   └── Streamlit application and processing pipeline
+│   └── Main Streamlit application and processing workflow
 │
 ├── agent1_best_maize_autoencoder.keras
 │   └── Trained TensorFlow/Keras autoencoder
@@ -204,7 +266,7 @@ Maize-Seed-Verification-Germination-App/
 │   └── Trained PyTorch CNN classifier
 │
 ├── requirements.txt
-│   └── Python dependencies
+│   └── Python project dependencies
 │
 ├── .gitignore
 ├── .gitattributes
@@ -221,15 +283,13 @@ Maize-Seed-Verification-Germination-App/
 
 ---
 
-## 💻 Installation & Setup
+## 🚀 Installation & Setup
 
 ### Prerequisites
 
-Make sure the following are installed:
-
-- Python 3.9 or later
-- Git
-- Git LFS (recommended if model binaries are tracked using Git LFS)
+- Python 3.9 or later.
+- Git.
+- Git LFS, if required for downloading model files tracked through Git LFS.
 
 Check your Python installation:
 
@@ -271,7 +331,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If the repository uses Git LFS for model files, initialize and retrieve them:
+If the model files are managed using Git LFS:
 
 ```bash
 git lfs install
@@ -279,13 +339,13 @@ git lfs install
 git lfs pull
 ```
 
-### 4. Run the Application
+### 4. Launch the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application should be accessible at:
+Open the application in your browser:
 
 ```text
 http://localhost:8501
@@ -297,123 +357,204 @@ http://localhost:8501
 
 ### Species Verification Sensitivity
 
-The application provides an adjustable reconstruction-error threshold.
+The application includes an adjustable reconstruction-error threshold.
 
-| Parameter | Value |
-|---|---:|
-| Minimum MSE Threshold | 0.0010 |
-| Maximum MSE Threshold | 0.1000 |
-| Default MSE Threshold | 0.0300 |
+| Parameter         |  Value |
+| ----------------- | -----: |
+| Minimum Threshold | 0.0010 |
+| Maximum Threshold | 0.1000 |
+| Default Threshold | 0.0300 |
 
 The threshold controls the sensitivity of the autoencoder-based verification stage.
 
 ### Environmental Parameters
 
-The application uses environmental inputs such as:
+The project documents the following reference values:
 
-- Temperature (°C)
-- Relative Humidity (RH %)
+| Parameter                   | Reference Value |
+| --------------------------- | --------------- |
+| Temperature                 | 25°C–30°C       |
+| Relative Humidity           | 60%–70%         |
+| Expected Germination Window | 5–7 days        |
 
-The documented operating ranges are:
+These values are project reference parameters, not universal agricultural recommendations or experimentally guaranteed outcomes.
 
-| Parameter | Reference Range |
-|---|---:|
-| Temperature | 25–30°C |
-| Relative Humidity | 60–70% |
-| Expected Germination Window | 5–7 days |
+---
 
-These are project configuration/reference values, not universal guarantees. Actual germination depends on seed variety, seed condition, soil moisture, substrate, and other environmental factors.
+## 🧪 Evaluation and Reproducibility
+
+Reproducible evaluation is important for assessing the reliability of machine learning systems.
+
+The repository includes evaluation artifacts to make the reported classification performance inspectable.
+
+Future evaluation improvements include:
+
+- Documenting the original dataset source.
+- Recording dataset licensing and attribution.
+- Publishing the training, validation, and test split methodology.
+- Recording model training configurations.
+- Documenting preprocessing and image normalization.
+- Validating model predictions against independent samples.
+- Tracking changes in evaluation metrics across model versions.
+
+The reported 5,000-sample evaluation should be interpreted according to the actual dataset split and methodology used.
+
+---
+
+## 📜 Research and Patent Publication
+
+AgriVision AI is associated with a research contribution published in the Indian Patent Office Journal.
+
+### Published Patent Application
+
+**Invention Title:**
+
+*A Framework using Deep Learning for Predicting Germination and Evaluating the Quality of Maize Seeds*
+
+| Patent Information | Details                                          |
+| ------------------ | ------------------------------------------------ |
+| Application Number | 202641029275 A                                   |
+| Filing Date        | 11 March 2026                                    |
+| Publication Date   | 20 March 2026                                    |
+| Publication        | Indian Patent Office Journal, Issue 12/2026      |
+| Applicant          | NRI Institute of Technology                      |
+| Inventor           | T. Vijaya Krishna (as listed in the publication) |
+
+**Patent Publication Document:**
+
+[View Published Patent Application (PDF)](https://drive.google.com/file/d/1fNsjpYsVwctJVkmnxY4CpESy8n_A86eW/view?usp=sharing)
+
+**Publication Status:** Published patent application. This reference does not represent a granted patent.
+
+The patent application is associated with the research contribution concerning deep learning-based maize seed quality evaluation and germination prediction.
 
 ---
 
 ## ⚠️ Current Limitations
 
-AgriVision AI is an evolving research and development project. The following limitations should be considered:
+AgriVision AI is an evolving research and development project.
 
-- The reported ROC-AUC score requires further investigation and improvement.
-- Classification performance needs additional independent validation.
-- Species verification depends on the learned image patterns and selected MSE threshold.
-- Germination estimates require experimental validation against real germination observations.
-- Direct IoT sensor integration is not yet part of the documented implementation.
+Current limitations include:
+
+- The reported ROC-AUC score requires further investigation.
+- Classification performance requires additional independent validation.
+- Autoencoder-based verification depends on learned image patterns and threshold configuration.
+- Germination estimates require validation against actual experimental observations.
+- Environmental sensor integration is not included in the documented current implementation.
 - Edge deployment and multi-crop support remain future development goals.
 
-The application is intended as an experimental decision-support framework, not a replacement for certified seed testing or agricultural laboratory evaluation.
+The framework is intended for experimental research and decision support, not as a replacement for certified seed testing or laboratory assessment.
 
 ---
 
-## 🗺️ Roadmap
+## 🗺️ Development Roadmap
 
-The following enhancements are planned for future development.
+The following improvements are planned.
 
-- [ ] **Model Evaluation Improvements:** Investigate ROC-AUC performance, class imbalance, calibration, and generalization.
-- [ ] **Edge Deployment:** Explore ONNX and TensorFlow Lite conversion for offline inference.
-- [ ] **IoT Sensor Integration:** Integrate environmental telemetry through MQTT or REST-based sensor interfaces.
-- [ ] **Multi-Crop Expansion:** Extend verification and classification to soybean, wheat, and rice.
-- [ ] **Automated Testing:** Add reproducible tests for image validation and model inference.
-- [ ] **Documentation Improvements:** Expand model documentation, dataset information, and setup instructions.
+### Model Development
+
+- [ ] Investigate and improve ROC-AUC performance.
+- [ ] Evaluate model calibration and classification reliability.
+- [ ] Validate performance on independent datasets.
+- [ ] Improve robustness to different image-capture conditions.
+
+### System Development
+
+- [ ] Add automated testing for image processing and model inference.
+- [ ] Improve error handling and application reliability.
+- [ ] Improve documentation and reproducibility.
+- [ ] Introduce versioned model evaluation reports.
+
+### Future Extensions
+
+- [ ] Explore ONNX and TensorFlow Lite deployment.
+- [ ] Integrate IoT environmental sensors through MQTT or REST interfaces.
+- [ ] Explore support for soybean, wheat, and rice seed varieties.
+- [ ] Investigate offline deployment on agricultural devices.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions, suggestions, and bug reports are welcome.
+Contributions, suggestions, bug reports, and technical discussions are welcome.
 
-If you would like to contribute:
+AgriVision AI aims to provide a documented and extensible foundation for further research and development in agricultural computer vision.
 
-1. Fork this repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Test your changes before submitting.
-5. Open a Pull Request describing the changes.
+### How to Contribute
+
+1. Fork the repository.
+2. Create a separate feature branch.
+3. Implement your changes.
+4. Test your changes.
+5. Commit your work with a meaningful commit message.
+6. Open a Pull Request describing the changes.
 
 ### Contribution Guidelines
 
-- Keep changes focused and well documented.
+- Keep contributions focused and well documented.
 - Follow consistent Python coding practices.
-- Include relevant test cases when introducing new functionality.
-- Document changes to model architecture and evaluation.
+- Include relevant tests when introducing new functionality.
+- Document modifications to model architecture and evaluation.
 - Do not commit private datasets, credentials, or sensitive information.
 - Provide reproducible details when reporting bugs.
 
-For bugs, suggestions, and feature requests, use [GitHub Issues](https://github.com/Vijaykrishna30/Maize-Seed-Verification-Germination-App/issues).
+For questions, bug reports, and feature requests, use:
+
+[GitHub Issues](https://github.com/Vijaykrishna30/Maize-Seed-Verification-Germination-App/issues)
 
 ---
 
 ## 👨‍💻 Maintainer
 
-**Vijaykrishna Tadiboyina — Project Creator & Primary Maintainer**
+**Vijaykrishna Tadiboyina**
+**Project Creator & Primary Maintainer**
 
-I developed AgriVision AI as a multi-agent deep learning framework for maize seed quality assessment and germination decision support.
+AgriVision AI was developed as a research-oriented deep learning framework for maize seed quality assessment and germination decision support.
 
-My responsibilities in the project include:
+Project responsibilities include:
 
-- Designing the overall system architecture.
-- Developing and integrating the computer vision models.
-- Implementing the Streamlit application and processing workflow.
-- Evaluating model performance and documenting results.
-- Maintaining project code, dependencies, and documentation.
-- Identifying improvements and planning future enhancements.
+- System architecture and processing pipeline development.
+- Computer vision and deep learning model integration.
+- TensorFlow/Keras and PyTorch implementation.
+- Streamlit application development.
+- Model evaluation and performance documentation.
+- Codebase improvements and project documentation.
+- Planning and implementing future enhancements.
 
-For technical discussions, bug reports, and contributions, please use the repository's [GitHub Issues](https://github.com/Vijaykrishna30/Maize-Seed-Verification-Germination-App/issues).
+For technical discussions, bug reports, and contributions, please use the repository's GitHub Issues section.
 
-**GitHub:** [Vijaykrishna30](https://github.com/Vijaykrishna30)
+**GitHub Profile:**
+[https://github.com/Vijaykrishna30](https://github.com/Vijaykrishna30)
+
+**Project Repository:**
+[https://github.com/Vijaykrishna30/Maize-Seed-Verification-Germination-App](https://github.com/Vijaykrishna30/Maize-Seed-Verification-Germination-App)
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License**.
+This project is distributed under the **MIT License**.
 
-See the [`LICENSE`](LICENSE) file for details.
-
----
-
-## 🌱 Acknowledgments
-
-AgriVision AI explores the application of deep learning, computer vision, and environmental data analysis to agricultural seed assessment.
-
-The project uses open-source technologies, including PyTorch, TensorFlow, Keras, and Streamlit.
+See the [`LICENSE`](LICENSE) file for the complete licence terms.
 
 ---
 
-**AgriVision AI — Applying Computer Vision and Deep Learning to Agricultural Seed Assessment.**
+## 🙏 Acknowledgments
+
+AgriVision AI explores the intersection of deep learning, computer vision, and agricultural decision support.
+
+The project uses open-source technologies including:
+
+- PyTorch
+- TensorFlow
+- Keras
+- Streamlit
+
+We welcome researchers, developers, and contributors interested in agricultural AI and computer vision to explore the project and contribute to its future development.
+
+---
+
+\<p align="center">
+&#x20; \<b>AgriVision AI\</b>\<br/>
+&#x20; Applying Deep Learning and Computer Vision to Agricultural Seed Assessment.
+\</p>
