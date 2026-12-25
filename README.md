@@ -104,8 +104,8 @@ python --version
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/AgriVision-Maize-Seed-AI.git
-   cd AgriVision-Maize-Seed-AI
+   git clone https://github.com/Vijaykrishna30/Maize-Seed-Verification-Germination-App.git
+   cd Maize-Seed-Verification-Germination-App
    ```
 
 2. **Create and Activate a Virtual Environment:**
